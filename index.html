@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VERAS I KOLAS — Презентация ресторана</title>
+  <meta name="description" content="Ресторан VERAS I KOLAS — белорусская душа и итальянское сердце. Залы для событий, команда шефов, контакты."/>
+  <style>
+    :root {
+      --bg:#261b14;
+      --bg-2:#2f221a;
+      --card:#3a2a20;
+      --accent:#b87333; /* медно-коричневый акцент */
+      --text:#f0e6de;
+      --muted:#c8b9ae;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+      --radius-sm:12px;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Inter,Arial,sans-serif;line-height:1.5}
+    a{color:var(--text);text-decoration:none}
+    img{max-width:100%;display:block}
+    .wrapper{max-width:var(--maxw);margin:0 auto;padding:22px}
+    /* Header */
+    header{position:sticky;top:0;background:rgba(38,27,20,.85);backdrop-filter:saturate(150%) blur(6px);z-index:50;border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;gap:18px;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.02em}
+    .brand img{height:36px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+    nav ul{list-style:none;display:flex;gap:16px;margin:0;padding:0;flex-wrap:wrap}
+    nav a{padding:10px 12px;border-radius:10px;color:var(--muted)}
+    nav a:hover,nav a:focus{background:var(--card);color:var(--text)}
+    /* Hero */
+    .hero{background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0))}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center}
+    .hero h1{font-size:clamp(28px,3.5vw,44px);margin:.2em 0 .2em}
+    .tagline{color:var(--muted)}
+    .pill{display:inline-block;background:rgba(184,115,51,.12);border:1px solid rgba(184,115,51,.35);padding:6px 12px;border-radius:999px;color:var(--accent);font-weight:600;letter-spacing:.02em}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+    .card-body{padding:18px 18px 20px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    section{padding:36px 0;border-top:1px solid rgba(255,255,255,.06)}
+    h2{font-size:clamp(22px,2.3vw,30px);margin:0 0 14px}
+    h3{margin:0 0 6px}
+    .muted{color:var(--muted)}
+    .hall-img{aspect-ratio:16/10;object-fit:cover;width:100%}
+    .badge{position:absolute;bottom:12px;left:12px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.2);padding:6px 10px;border-radius:999px;font-size:12px}
+    .relative{position:relative}
+    /* Chefs */
+    .chef{display:grid;grid-template-columns:96px 1fr;gap:14px;align-items:center}
+    .avatar{width:96px;height:96px;border-radius:16px;object-fit:cover;border:1px solid rgba(255,255,255,.08)}
+    /* Table */
+    table{width:100%;border-collapse:separate;border-spacing:0 10px}
+    th,td{padding:10px 12px;text-align:left}
+    tr{background:var(--card);border:1px solid rgba(255,255,255,.06)}
+    tr:first-child th{color:var(--muted);font-weight:600}
+    tbody tr{box-shadow:var(--shadow)}
+    /* Footer */
+    footer{padding:28px 0;color:var(--muted)}
+    .footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+    .small{font-size:13px}
+    /* Buttons */
+    .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#120b07;border:none;border-radius:999px;padding:10px 14px;font-weight:700;box-shadow:0 8px 20px rgba(184,115,51,.35)}
+    .btn:hover{opacity:.95;transform:translateY(-1px)}
+    /* Responsive */
+    @media (max-width: 920px){
+      .grid-3,.grid-4{grid-template-columns:1fr 1fr}
+      .hero-grid{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr}
+    }
+    @media (max-width: 600px){
+      .grid-3,.grid-2,.grid-4{grid-template-columns:1fr}
+      .chef{grid-template-columns:72px 1fr}
+      .avatar{width:72px;height:72px;border-radius:12px}
+      nav ul{gap:8px}
+      nav a{padding:8px 10px}
+    }
+    /* Anchor offset for sticky header */
+    .anchor{scroll-margin-top:86px}
+    .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+    .kpi .k{background:var(--bg-2);padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.06);text-align:center}
+    .chip{display:inline-block;background:var(--bg-2);border:1px solid rgba(255,255,255,.06);padding:4px 8px;border-radius:999px;margin:4px 6px 0 0;font-size:12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrapper nav">
+      <a class="brand" href="#top" aria-label="Вернуться к началу">
+        <img src="logo.png" alt="Логотип VERAS I KOLAS" />
+        <span>VERAS I KOLAS</span>
+      </a>
+      <nav aria-label="Главная навигация">
+        <ul>
+          <li><a href="#concept">Концепция</a></li>
+          <li><a href="#cuisine">Кухня</a></li>
+          <li><a href="#halls">Залы</a></li>
+          <li><a href="#team">Команда</a></li>
+          <li><a href="#contacts">Контакты</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrapper">
+    <section class="hero anchor" id="concept">
+      <div class="hero-grid">
+        <div>
+          <span class="pill">«На мове Amore»</span>
+          <h1>Белорусская душа × итальянское сердце</h1>
+          <p class="tagline">Ресторан, где локальные продукты встречают итальянские техники. Атмосфера тёплой встречи старых друзей в современном бизнес‑формате.</p>
+          <div class="kpi">
+            <div class="k"><strong>4</strong><br><span class="muted">зала</span></div>
+            <div class="k"><strong>3</strong><br><span class="muted">направления кухни</span></div>
+            <div class="k"><strong>12:00–23:00</strong><br><span class="muted">ежедневно</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <img src="veras.jpg" alt="Зал Veras" class="hall-img"/>
+          <div class="card-body">
+            <h3>Открытая кухня — «живая сцена»</h3>
+            <p class="muted">Белорусские продукты — герои, итальянские рецепты — их партнёры. Comfort food, тонкие техники и уважение к локальным ингредиентам.</p>
+            <div>
+              <span class="chip">локальные фермеры</span>
+              <span class="chip">comfort food</span>
+              <span class="chip">авторские истории блюд</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="anchor" id="cuisine">
+      <h2>Кухня</h2>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-body">
+            <h3>Общий подход</h3>
+            <p>Большая открытая кухня — не просто место для приёма пищи, а театр гастрономической фантазии. В основе — бережные техники и привычные сочетания ради лучшего вкуса.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>Истории блюд</h3>
+            <p>Неожиданные дуэты: от «горячего драника» с нежной мортаделлой до минестроне в роли бабушкиного борща. Каждое блюдо — история, приготовленная из любви и деталей.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>Девизы</h3>
+            <p class="muted">«Калі пэста з пяшчотай», «Смак — наш фирмовы знак», «Палермо — на талермо».</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="anchor" id="halls">
+      <h2>Банкетные залы</h2>
+      <div class="grid-3">
+        <article class="card">
+          <div class="relative">
+            <img src="veras.jpg" alt="Зал VERAS" class="hall-img" />
+            <span class="badge">от 35 000 BYN — закрытие</span>
+          </div>
+          <div class="card-body">
+            <h3>VERAS</h3>
+            <p class="muted">Открытая кухня, бар, живая музыка, кальян‑зона.</p>
+            <p><strong>Вместимость:</strong> до 90 гостей • <strong>Площадь:</strong> 250 м²</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="relative">
+            <img src="kolas.jpg" alt="Зал KOLAS" class="hall-img" />
+            <span class="badge">Стоимость по согласованию</span>
+          </div>
+          <div class="card-body">
+            <h3>KOLAS</h3>
+            <p class="muted">Огромный бар, сцена и танцпол.</p>
+            <p><strong>Вместимость:</strong> до 180 гостей • <strong>Площадь:</strong> 350 м²</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="relative">
+            <img src="club.jpg" alt="Клубный зал" class="hall-img" />
+            <span class="badge">от 15 000 BYN</span>
+          </div>
+          <div class="card-body">
+            <h3>Клубный зал</h3>
+            <p class="muted">Приватная обстановка и винотека.</p>
+            <p><strong>Вместимость:</strong> до 15 гостей • <strong>Площадь:</strong> 30 м²</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="relative">
+            <img src="mindal.jpg" alt="Зал Mindal" class="hall-img" />
+            <span class="badge">Открытие в октябре</span>
+          </div>
+          <div class="card-body">
+            <h3>Mindal</h3>
+            <p class="muted">Уютный зал с камином и отдельным входом.</p>
+            <p><strong>Вместимость:</strong> до 50 гостей • <strong>Площадь:</strong> 95 м²</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="anchor" id="team">
+      <h2>Команда — «Три стороны вкуса»</h2>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-body chef">
+            <img class="avatar" src="chef_marco.jpg" alt="Марко Якетта" />
+            <div>
+              <h3>Марко Якетта</h3>
+              <p class="muted">Итальянская кухня. Работал в ведущих ресторанах Европы и России, создавал La Scarpetta (Москва) и Iachetta’s (Минск). Совмещает классику и локальные продукты.</p>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body chef">
+            <img class="avatar" src="chef_ilya.jpg" alt="Илья Карпаев" />
+            <div>
+              <h3>Илья Карпаев</h3>
+              <p class="muted">Славянская кухня. Опыт: Four Seasons Moscow, «12», Kislovsky Taste &amp; Place. Точное авторское переосмысление русской классики и современных техник.</p>
+            </div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body chef">
+            <img class="avatar" src="chef_dmitry.jpg" alt="Дмитрий Новицкий" />
+            <div>
+              <h3>Дмитрий Новицкий</h3>
+              <p class="muted">Белорусская кухня. Бренд‑шеф и популяризатор национальной кухни. Соединяет традицию и инновации, раскрывая чистый характер местных продуктов.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="anchor" id="contacts">
+      <h2>Бронирование и контакты</h2>
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-body">
+            <h3>Как связаться</h3>
+            <p><strong>Телефон:</strong> <a href="tel:+375296877799">+375 29 68‑777‑99</a></p>
+            <p><strong>Адрес:</strong> Минск, ул. Сурганова 41</p>
+            <p><strong>График:</strong> ежедневно 12:00–23:00</p>
+            <a class="btn" href="#halls">Забронировать зал</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-body">
+            <h3>О владельце</h3>
+            <p class="muted small">ООО «ЧИБУС», УНП 193229407. Лицензия № 40200000014289 от 03.05.2019.</p>
+            <p class="small muted">© 2025 VERAS I KOLAS</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrapper footer-grid">
+      <div class="small">© 2025 VERAS I KOLAS — Белорусская душа × Итальянское сердце</div>
+      <div class="small" style="text-align:right">Сделано для GitHub Pages • Адаптивная вёрстка</div>
+    </div>
+  </footer>
+</body>
+</html>
